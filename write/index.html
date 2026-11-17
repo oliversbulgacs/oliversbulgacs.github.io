@@ -154,6 +154,54 @@ button{cursor:pointer}
 .goal-row input{width:90px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-align:right}
 .goal-row .btn{margin-left:auto}
 
+/* ---------- Notebook ---------- */
+:root{--nbw:330px;--c-idea:#3f8a4f;--c-reminder:#c98a1b;--c-quote:#7a5bb5}
+@media (prefers-color-scheme:dark){:root{--c-idea:#6dbb7c;--c-reminder:#e0a540;--c-quote:#a98be0}}
+.nb-toggle .lbl{margin-left:4px}
+#notebook{position:fixed;top:0;right:0;bottom:0;width:var(--nbw);background:var(--panel);border-left:1px solid var(--line);z-index:15;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+@media (min-width:1100px){
+  body.nb-open #board{margin-right:var(--nbw)}
+  body.nb-open #editor{right:var(--nbw)}
+  body.nb-open .fab{right:calc(var(--nbw) + 20px)}
+  #nbClose{display:none}
+}
+@media (max-width:1099px){ #notebook{width:min(100%,400px);box-shadow:-10px 0 40px rgba(0,0,0,.2)} }
+@media (max-width:520px){ #notebook{width:100%} .nb-toggle .lbl,.topbar .site-link{display:none} }
+@media (hover:none){ .nb-add .hint{visibility:hidden} }
+.nb-head{display:flex;align-items:center;padding:14px 16px 8px}
+.nb-head h2{flex:1;margin:0;font:600 1.15rem var(--serif)}
+.nb-head button{border:0;background:transparent;font-size:18px;color:var(--muted);width:34px;height:34px;border-radius:8px}
+.nb-add{margin:0 12px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.seg{display:flex;gap:4px;margin-bottom:6px}
+.seg button{flex:1;border:0;background:transparent;border-radius:7px;padding:5px 2px;font-size:12.5px;color:var(--muted);font-weight:500;white-space:nowrap}
+.seg button.on{background:var(--panel);color:var(--text)}
+.nb-add textarea,.nb-add input,.note textarea,.note input{width:100%;border:0;background:transparent;resize:none;outline:none;font:15px/1.45 var(--serif);padding:4px 4px}
+.nb-add input,.note input{font:13px var(--sans);color:var(--muted);border-top:1px dashed var(--line);margin-top:2px;padding-top:6px}
+.nb-add .row{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.nb-add .hint{font-size:11.5px;color:var(--muted);padding-left:4px}
+.nb-add .btn{padding:5px 14px;font-size:13px}
+.nb-filter{display:flex;gap:4px;padding:0 12px 8px;flex-wrap:wrap}
+.nb-filter button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 10px;font-size:12px;color:var(--muted)}
+.nb-filter button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.nb-list{flex:1;overflow-y:auto;padding:2px 12px 16px;display:flex;flex-direction:column;gap:8px}
+.nb-empty{color:var(--muted);font-size:13px;padding:8px 4px;line-height:1.5}
+.note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--c-idea);border-radius:10px;padding:10px 12px 8px}
+.note.t-reminder{border-left-color:var(--c-reminder)}
+.note.t-quote{border-left-color:var(--c-quote)}
+.note .ntext{font:15px/1.45 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}
+.note.t-quote .ntext{font-style:italic}
+.note .nsrc{font-size:12.5px;color:var(--muted);margin-top:4px}
+.note .nact{display:flex;gap:2px;margin-top:6px;margin-left:-6px;flex-wrap:wrap}
+.note .nact button{border:0;background:transparent;font-size:12px;color:var(--muted);padding:3px 6px;border-radius:6px}
+.note .nact button:hover{background:var(--panel);color:var(--text)}
+.note .nact .main{color:var(--accent);font-weight:600}
+.nb-foot{border-top:1px solid var(--line);padding:10px 16px;padding-bottom:max(10px,env(safe-area-inset-bottom));font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.muse{display:flex;align-items:center;gap:8px;max-width:700px;width:calc(100% - 40px);margin:14px auto 0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--c-reminder) 12%,var(--bg));font-size:14px}
+.muse .mt{flex:1;font:italic 15px var(--serif)}
+.muse .ms{color:var(--muted);font:12px var(--sans);font-style:normal;margin-left:6px}
+.muse button{border:0;background:transparent;color:var(--muted);border-radius:6px;padding:2px 6px}
+.muse button:hover{color:var(--text)}
+
 /* ---------- Toast ---------- */
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:20;max-width:calc(100% - 32px);box-shadow:0 6px 20px rgba(0,0,0,.2)}
 #toast a{color:inherit;font-weight:600}
@@ -183,7 +231,8 @@ button{cursor:pointer}
 <section id="board" hidden>
   <div class="topbar">
     <h1>Writing desk</h1>
-    <a href="/" target="_blank" rel="noopener">View site ↗</a>
+    <a class="site-link" href="/" target="_blank" rel="noopener">View site ↗</a>
+    <button class="btn ghost nb-toggle" title="Notebook: ideas, reminders, quotes">📓<span class="lbl">Notebook</span></button>
     <button class="btn ghost" id="refreshBtn" title="Reload from GitHub">↻</button>
     <button class="btn ghost" id="lockBtn" title="Forget token on this device">Lock</button>
   </div>
@@ -204,6 +253,7 @@ button{cursor:pointer}
     <span class="status" id="saveStatus">Saved</span>
     <select id="statusSelect" aria-label="Basket"></select>
     <button class="btn ghost danger" id="deleteBtn" title="Delete piece">Delete</button>
+    <button class="btn ghost nb-toggle" title="Notebook: ideas, reminders, quotes">📓<span class="lbl">Notebook</span></button>
   </div>
   <div class="tools" id="tools">
     <button data-cmd="bold" title="Bold"><b>B</b></button>
@@ -218,6 +268,7 @@ button{cursor:pointer}
     <button data-link title="Link">Link</button>
   </div>
   <div class="escroll">
+    <div class="muse" id="muse" hidden><span>💡</span><span class="mt" id="museText"></span><button id="museNext" title="Another reminder">↻</button><button id="museHide" title="Hide for now">✕</button></div>
     <div class="page">
       <textarea id="title" rows="1" placeholder="Title" autocomplete="off"></textarea>
       <div id="body" contenteditable="true" spellcheck="true"></div>
@@ -228,6 +279,24 @@ button{cursor:pointer}
     <span id="liveLink"></span>
   </div>
 </section>
+
+<!-- 5. NOTEBOOK: ideas, reminders, quotes (shared by board and editor) -->
+<aside id="notebook" hidden aria-label="Notebook">
+  <div class="nb-head"><h2>Notebook</h2><button id="nbClose" title="Close">✕</button></div>
+  <div class="nb-add">
+    <div class="seg" id="nbType">
+      <button data-t="idea" class="on">🌱 Idea</button>
+      <button data-t="reminder">💡 Reminder</button>
+      <button data-t="quote">❝ Quote</button>
+    </div>
+    <textarea id="nbText" rows="2" placeholder="Catch an idea before it's gone…"></textarea>
+    <input id="nbSource" placeholder="Who said it? (optional)" hidden>
+    <div class="row"><span class="hint">Ctrl/⌘ + Enter to add</span><button class="btn primary" id="nbAdd">Add</button></div>
+  </div>
+  <div class="nb-filter" id="nbFilter"></div>
+  <div class="nb-list" id="nbList"></div>
+  <label class="nb-foot"><input type="checkbox" id="museOn"> Show a reminder above the page while I write</label>
+</aside>
 
 <!-- 4. CALENDAR -->
 <div class="sheet" id="calSheet" hidden>
@@ -524,7 +593,8 @@ function openEditor(p){
   if(bk){ $("title").value = bk.title; $("body").innerHTML = clean(bk.html); dirty = true; setStatus("Restored unsaved changes"); scheduleSave() }
   else { dirty = false; setStatus("Saved") }
   $("board").hidden = true; $("editor").hidden = false;
-  updateMeta(); updateLiveLink(); fitTitle();
+  updateMeta(); updateLiveLink(); fitTitle(); showMuse(); lastRange = null;
+  if(!$("notebook").hidden){ if(!wide()) setNotebook(false); else renderNotes() }
   history.pushState({editor:true}, "");
   if(!p.body && !bk) $("title").focus();
 }
@@ -533,7 +603,7 @@ async function closeEditor(){
   flushStats();
   current = null;
   $("editor").hidden = true; $("board").hidden = false;
-  renderBoard();
+  renderBoard(); renderNotes();
 }
 function setStatus(t){ $("saveStatus").textContent = t }
 function updateMeta(){
@@ -585,11 +655,11 @@ function writeBackup(){ if(current) store.set(bkKey(current), JSON.stringify({sh
 function readBackup(p){ try{ const b = JSON.parse(store.get(bkKey(p))); return b && b.sha===p.sha ? b : null }catch{ return null } }
 function clearBackup(p){ store.del(bkKey(p)) }
 
-async function newPiece(){
+async function newPiece(from = {}){
   const now = new Date();
   const created = today();
   const p = { path:`${WRITING_DIR}/${created}-untitled-${now.getTime().toString(36)}.md`, sha:null,
-    title:"Untitled", status: mobileTab==="published" ? "draft" : mobileTab, created, updated:now.toISOString(), published_date:"", slug:"", body:"" };
+    title: from.title || "Untitled", status: from.status || (mobileTab==="published" ? "draft" : mobileTab), created, updated:now.toISOString(), published_date:"", slug:"", body: from.body || "" };
   try{
     p.sha = await writeFile(PRIVATE_REPO, p.path, buildFile(p), null, "New piece");
     pieces.push(p); openEditor(p);
@@ -748,6 +818,197 @@ $("goalSave").onclick = () => {
 };
 document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("calSheet").hidden) $("calSheet").hidden = true });
 
+/* =====================================================================
+   NOTEBOOK
+   Notes live in desk/notes.json in your PRIVATE repo:
+     {"notes":[{"id":"…","type":"idea|reminder|quote","text":"…","source":"…","created":"…"}]}
+   Every change is kept as a small "operation" (add / edit / delete). When
+   saving, the app re-reads the latest file from GitHub and replays your
+   operations on top, so notes added on two devices never erase each other.
+   ===================================================================== */
+const NOTES_PATH = "desk/notes.json";
+const NOTES_OPS_KEY = "writing-desk-note-ops";
+const NB_KEY = "writing-desk-notebook";
+const MUSE_KEY = "writing-desk-muse";
+const NOTE_TYPES = {idea:{icon:"🌱",label:"Ideas",ph:"Catch an idea before it's gone…"}, reminder:{icon:"💡",label:"Reminders",ph:"A principle to remember while writing…"}, quote:{icon:"❝",label:"Quotes",ph:"A line worth keeping…"}};
+const SEED_NOTES = [
+  {type:"reminder", text:"Show, don't tell."},
+  {type:"reminder", text:"Omit needless words.", source:"William Strunk Jr."},
+  {type:"reminder", text:"Write with the door closed, rewrite with the door open.", source:"Stephen King"},
+  {type:"reminder", text:"Stop while you still know what happens next.", source:"after Ernest Hemingway"},
+  {type:"reminder", text:"Give yourself permission to write a bad first draft.", source:"after Anne Lamott"},
+];
+let notes = [], noteOps = [], notesTimer = null, notesFlushing = null, nbType = "idea", nbFilter = "all", editingNote = null;
+try{ noteOps = JSON.parse(store.get(NOTES_OPS_KEY)) || [] }catch{}
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+
+function applyOps(list, ops){
+  list = list.map(n => ({...n}));
+  for(const o of ops){
+    if(o.op === "add" && !list.some(n => n.id === o.note.id)) list.unshift(o.note);
+    if(o.op === "edit"){ const n = list.find(n => n.id === o.id); if(n) Object.assign(n, o.fields) }
+    if(o.op === "del") list = list.filter(n => n.id !== o.id);
+  }
+  return list;
+}
+async function loadNotes(){
+  try{
+    const r = await readFile(PRIVATE_REPO, NOTES_PATH);
+    if(r){ notes = JSON.parse(r.text).notes || [] }
+    else if(!noteOps.some(o => o.op === "add")){   // first time ever: start with a few classic reminders
+      const now = new Date().toISOString();
+      for(const n of [...SEED_NOTES].reverse()) noteOps.push({op:"add", note:{id:newId(), created:now, source:"", ...n}});
+      store.set(NOTES_OPS_KEY, JSON.stringify(noteOps));
+    }
+  }catch(e){ console.warn("notes", e) }
+  renderNotes(); if(noteOps.length) flushNotes();
+}
+function noteOp(o){
+  noteOps.push(o); store.set(NOTES_OPS_KEY, JSON.stringify(noteOps));
+  renderNotes();
+  clearTimeout(notesTimer); notesTimer = setTimeout(flushNotes, 1500);
+}
+async function flushNotes(){
+  clearTimeout(notesTimer);
+  if(notesFlushing) return notesFlushing;
+  if(!noteOps.length) return;
+  notesFlushing = (async () => {
+    for(let attempt = 0; attempt < 3; attempt++){
+      try{
+        const r = await readFile(PRIVATE_REPO, NOTES_PATH);
+        let remote = []; if(r){ try{ remote = JSON.parse(r.text).notes || [] }catch{} }
+        const sending = noteOps.length;
+        const out = applyOps(remote, noteOps.slice(0, sending));
+        await writeFile(PRIVATE_REPO, NOTES_PATH, JSON.stringify({notes:out}, null, 1) + "\n", r?.sha, "Update notebook");
+        notes = out; noteOps = noteOps.slice(sending);
+        store.set(NOTES_OPS_KEY, JSON.stringify(noteOps));
+        break;
+      }catch(e){
+        if(e.status === 409 || e.status === 422) continue;
+        console.warn("notes save failed; will retry later", e); break;
+      }
+    }
+  })();
+  await notesFlushing; notesFlushing = null;
+  renderNotes();
+}
+const allNotes = () => applyOps(notes, noteOps);
+
+function renderNotes(){
+  const list = allNotes();
+  // filter chips
+  const f = $("nbFilter"); f.innerHTML = "";
+  for(const [id, lab] of [["all","All"], ...Object.entries(NOTE_TYPES).map(([k,v]) => [k, v.icon + " " + v.label])]){
+    const n = id === "all" ? list.length : list.filter(x => x.type === id).length;
+    const b = document.createElement("button"); b.className = id === nbFilter ? "on" : ""; b.textContent = `${lab} ${n}`;
+    b.onclick = () => { nbFilter = id; renderNotes() }; f.append(b);
+  }
+  const box = $("nbList"); box.innerHTML = "";
+  const shown = list.filter(n => nbFilter === "all" || n.type === nbFilter);
+  if(!shown.length){
+    box.innerHTML = `<div class="nb-empty">${{all:"Nothing here yet. Add an idea, a reminder or a quote above.", idea:"No ideas yet. When something sparks, catch it here. Later, “Start writing →” turns it into a draft.", reminder:"No reminders. Add principles you want to keep in mind while writing.", quote:"No quotes yet. Keep lines that move you here."}[nbFilter]}</div>`;
+  }
+  for(const n of shown) box.append(noteCard(n));
+  $("museOn").checked = store.get(MUSE_KEY) !== "off";
+}
+function noteCard(n){
+  const c = document.createElement("div"); c.className = "note t-" + n.type;
+  if(editingNote === n.id){
+    c.innerHTML = `<textarea rows="3"></textarea>${n.type !== "idea" ? '<input placeholder="Who said it? (optional)">' : ""}<div class="nact"><button class="main">Save</button><button>Cancel</button></div>`;
+    const ta = c.querySelector("textarea"), src = c.querySelector("input");
+    ta.value = n.text; if(src) src.value = n.source || "";
+    const [save, cancel] = c.querySelectorAll(".nact button");
+    save.onclick = () => { editingNote = null; const t = ta.value.trim(); t ? noteOp({op:"edit", id:n.id, fields:{text:t, ...(src ? {source:src.value.trim()} : {})}}) : renderNotes() };
+    cancel.onclick = () => { editingNote = null; renderNotes() };
+    setTimeout(() => { ta.focus(); ta.style.height = ta.scrollHeight + "px" }, 0);
+    return c;
+  }
+  const t = document.createElement("div"); t.className = "ntext"; t.textContent = n.type === "quote" ? `“${n.text}”` : n.text; c.append(t);
+  if(n.source){ const s = document.createElement("div"); s.className = "nsrc"; s.textContent = "— " + n.source; c.append(s) }
+  const act = document.createElement("div"); act.className = "nact";
+  const btn = (label, fn, main) => { const b = document.createElement("button"); b.textContent = label; if(main) b.className = "main"; b.onclick = fn; act.append(b) };
+  if(n.type === "idea") btn("Start writing →", () => startFromIdea(n), true);
+  if(n.type === "quote" && current) btn("Insert into piece", () => insertQuote(n), true);
+  btn("Edit", () => { editingNote = n.id; renderNotes() });
+  btn("Delete", () => { if(confirm("Delete this note?")) noteOp({op:"del", id:n.id}) });
+  c.append(act);
+  return c;
+}
+function addNote(){
+  const text = $("nbText").value.trim(); if(!text) return $("nbText").focus();
+  noteOp({op:"add", note:{id:newId(), type:nbType, text, source: nbType !== "idea" ? $("nbSource").value.trim() : "", created:new Date().toISOString()}});
+  $("nbText").value = ""; $("nbSource").value = "";
+  if(nbFilter !== "all" && nbFilter !== nbType){ nbFilter = nbType; renderNotes() }
+  $("nbText").focus();
+}
+function setNbType(t){
+  nbType = t;
+  for(const b of $("nbType").querySelectorAll("button")) b.classList.toggle("on", b.dataset.t === t);
+  $("nbText").placeholder = NOTE_TYPES[t].ph;
+  $("nbSource").hidden = t === "idea";
+}
+async function startFromIdea(n){
+  const firstLine = n.text.split("\n")[0];
+  const short = firstLine.length <= 80 && n.text.split("\n").length === 1;
+  if(!$("editor").hidden) await closeEditor();
+  await newPiece({title: short ? n.text : "Untitled", body: short ? "" : n.text, status:"draft"});
+  toast("Started a draft from your idea. The idea stays in your Notebook until you delete it.");
+}
+
+/* Insert a quote where your cursor was in the piece */
+let lastRange = null;
+document.addEventListener("selectionchange", () => {
+  const sel = document.getSelection();
+  if(sel.rangeCount && $("body").contains(sel.anchorNode)) lastRange = sel.getRangeAt(0).cloneRange();
+});
+function insertQuote(n){
+  // put the quote in its own block, right after the paragraph your cursor was in
+  const body = $("body");
+  let block = lastRange && body.contains(lastRange.startContainer) ? lastRange.startContainer : null;
+  while(block && block.parentNode !== body) block = block.parentNode;
+  const bq = document.createElement("blockquote"), para = document.createElement("p");
+  para.textContent = n.text + (n.source ? " — " + n.source : "");
+  bq.append(para);
+  const next = document.createElement("p"); next.innerHTML = "<br>";
+  if(block) block.after(bq, next); else body.append(bq, next);
+  const r = document.createRange(); r.setStart(next, 0); r.collapse(true);
+  const sel = document.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  body.focus();
+  pastedWords += words(n.text + " " + (n.source||""));   // quotes aren't your words today
+  onEdit();
+}
+
+/* Notebook open/close. On wide screens it stays docked on the right. */
+const wide = () => matchMedia("(min-width:1100px)").matches;
+function setNotebook(open){
+  $("notebook").hidden = !open;
+  document.body.classList.toggle("nb-open", open);
+  if(wide()) store.set(NB_KEY, open ? "open" : "closed");
+  if(open) renderNotes();
+}
+for(const b of document.querySelectorAll(".nb-toggle")) b.onclick = () => setNotebook($("notebook").hidden);
+$("nbClose").onclick = () => setNotebook(false);
+$("nbAdd").onclick = addNote;
+$("nbText").addEventListener("keydown", e => { if(e.key === "Enter" && (e.metaKey || e.ctrlKey)){ e.preventDefault(); addNote() } });
+$("nbSource").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); addNote() } });
+$("nbType").onclick = e => { const b = e.target.closest("button"); if(b) setNbType(b.dataset.t) };
+document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("notebook").hidden && !wide()) setNotebook(false) });
+
+/* The reminder above the page: a different one each time you open a piece */
+let museIdx = -1;
+function showMuse(next){
+  const rs = allNotes().filter(n => n.type === "reminder");
+  if(!rs.length || store.get(MUSE_KEY) === "off"){ $("muse").hidden = true; return }
+  museIdx = next ? (museIdx + 1) % rs.length : Math.floor(Math.random() * rs.length);
+  const r = rs[museIdx];
+  $("museText").textContent = r.text;
+  if(r.source){ const s = document.createElement("span"); s.className = "ms"; s.textContent = "— " + r.source; $("museText").append(s) }
+  $("muse").hidden = false;
+}
+$("museNext").onclick = () => showMuse(true);
+$("museHide").onclick = () => $("muse").hidden = true;
+$("museOn").onchange = e => { store.set(MUSE_KEY, e.target.checked ? "on" : "off"); if(current) showMuse() };
+
 /* ---------- toolbar ---------- */
 document.execCommand("defaultParagraphSeparator", false, "p");
 $("tools").addEventListener("mousedown", e => { if(e.target.closest("button")) e.preventDefault() }); // keep the cursor in the text
@@ -798,10 +1059,10 @@ $("statusSelect").addEventListener("change", e => move(current, e.target.value))
 $("backBtn").onclick = () => history.back();
 window.addEventListener("popstate", () => { if(!$("editor").hidden) closeEditor() });
 $("deleteBtn").onclick = deletePiece;
-$("newBtn").onclick = newPiece;
-$("refreshBtn").onclick = () => { loadAll(); loadStats() };
+$("newBtn").onclick = () => newPiece();
+$("refreshBtn").onclick = () => { loadAll(); loadStats(); loadNotes() };
 window.addEventListener("online", () => { if(dirty) saveNow(); flushStats() });
-document.addEventListener("visibilitychange", () => { if(document.visibilityState==="hidden") saveNow().then(flushStats) });
+document.addEventListener("visibilitychange", () => { if(document.visibilityState==="hidden"){ saveNow().then(flushStats); flushNotes() } });
 window.addEventListener("beforeunload", e => { if(dirty){ saveNow(); e.preventDefault(); e.returnValue = "" } });
 document.addEventListener("keydown", e => { if((e.metaKey||e.ctrlKey) && e.key==="s" && !$("editor").hidden){ e.preventDefault(); saveNow() } });
 
@@ -830,10 +1091,14 @@ async function unlock(){
 }
 function lock(){
   if(!confirm("Forget the token on this device? You'll need to paste it again to write here.")) return;
-  store.del(TOKEN_KEY); token = null; pieces = [];
+  store.del(TOKEN_KEY); token = null; pieces = []; notes = [];
   $("board").hidden = true; $("lock").hidden = false;
+  $("notebook").hidden = true; document.body.classList.remove("nb-open");
 }
-function showBoard(){ $("lock").hidden = true; $("board").hidden = false; loadAll(); loadStats() }
+function showBoard(){
+  $("lock").hidden = true; $("board").hidden = false; loadAll(); loadStats(); loadNotes();
+  if(wide() && store.get(NB_KEY) !== "closed") setNotebook(true);
+}
 $("unlockBtn").onclick = unlock;
 $("tokenInput").addEventListener("keydown", e => { if(e.key==="Enter") unlock() });
 $("lockBtn").onclick = lock;
@@ -846,7 +1111,7 @@ function toast(html, isErr){
 }
 function handleError(e){
   console.error(e);
-  if(e.status === 401){ store.del(TOKEN_KEY); token = null; $("editor").hidden = true; $("board").hidden = true; $("lock").hidden = false; $("lockErr").textContent = "Your token stopped working (maybe it expired). Paste a new one."; return }
+  if(e.status === 401){ store.del(TOKEN_KEY); token = null; $("editor").hidden = true; $("board").hidden = true; $("notebook").hidden = true; document.body.classList.remove("nb-open"); $("lock").hidden = false; $("lockErr").textContent = "Your token stopped working (maybe it expired). Paste a new one."; return }
   if(e.status === 409 || e.status === 422 && /sha/i.test(e.detail||"")) return toast("This piece was changed somewhere else (another device?). Tap ↻ to reload it.", true);
   if(e.status === 403 || e.status === 404) return toast("GitHub refused that. Does your token have “Contents: Read and write” on both repos?", true);
   toast("Couldn't reach GitHub. Your text is kept on this device; it'll save when you're back online.", true);
